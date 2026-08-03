@@ -1557,6 +1557,20 @@ ol {
 .mobile-buybar > .btn {
   margin-inline: 12px;
 }
+.mobile-buybar .mb-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-block-start: -4px;
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.mobile-buybar .mb-note svg {
+  flex: none;
+}
 
 /* ============================================================================
    RESPONSIVE
@@ -1587,7 +1601,7 @@ ol {
   }
   .page {
     padding-block: 12px;
-    padding-block-end: 216px; /* clears the taller multi-row sticky bar */
+    padding-block-end: 236px; /* clears the taller multi-row sticky bar + note */
   }
 
   /* ---- Interleave content + sidebar into one purpose-built column ---- */
@@ -1608,33 +1622,39 @@ ol {
     display: contents;
   }
   .content > *,
-  .sidebar > * {
+  .sidebar > *,
+  .buybox > * {
     min-inline-size: 0;
     max-inline-size: 100%;
   }
+  /* k4g reflow: promo → hero → facts (+notes) → trust → Plus → selectors →
+     offers → bundle/desc/features/activation/details → screenshots → related */
   .content > * {
-    order: 6;
+    order: 7;
   }
   .hero {
     order: 1;
   }
-  .buybox {
+  .mobile-facts {
     order: 2;
   }
-  .mobile-facts {
+  .trust-strip {
     order: 3;
   }
-  .sec-selectors {
+  .upsell {
     order: 4;
   }
-  .sec-offers {
+  .sec-selectors {
     order: 5;
   }
+  .sec-offers {
+    order: 6;
+  }
   .sec-shots {
-    order: 7;
+    order: 8;
   }
   .sec-related {
-    order: 8;
+    order: 9;
   }
   .offers-pill {
     display: none;
@@ -1699,135 +1719,18 @@ ol {
     color: var(--text-2);
   }
 
-  /* ---- 1. Buy box — no in-page CTA on mobile; sticky bar is the only action ---- */
+  /* ---- k4g pattern: no in-page price card on mobile; the sticky bar carries
+     the whole purchase decision. Dissolve the buy box so its Plus banner and
+     trust strip reflow as independent rows. ---- */
   .buybox {
-    padding: 16px;
+    display: contents;
   }
   .buybox-head,
+  .price-choice,
+  .final-hint,
   .buybox-actions,
   .buybox > .btn-secondary {
     display: none;
-  }
-
-  /* ---- 2. Calm Driffle-style selector: one bordered container, hairlines ---- */
-  .price-choice {
-    gap: 0;
-    background: var(--surface-2);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--r-md);
-    /* fuse with the PRICE NOT FINAL strip below */
-    border-end-start-radius: 0;
-    border-end-end-radius: 0;
-    border-block-end: none;
-  }
-  .choice-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      'meta radio'
-      'price radio';
-    column-gap: 12px;
-    row-gap: 5px;
-    align-items: center;
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    border-block-end: 1px solid var(--border);
-    padding-block: 14px;
-    padding-inline: 14px;
-  }
-  .choice-row:hover {
-    border-color: transparent;
-    border-block-end-color: var(--border);
-  }
-  .choice-row[aria-checked='true'] {
-    background: var(--accent-soft);
-    border-color: transparent;
-    border-block-end-color: var(--border);
-  }
-  .choice-row .radio-dot {
-    grid-area: radio;
-    align-self: center;
-    inline-size: 22px;
-    block-size: 22px;
-  }
-  .choice-row[aria-checked='true'] .radio-dot::after {
-    inline-size: 10px;
-    block-size: 10px;
-  }
-  .choice-meta {
-    grid-area: meta;
-    gap: 0;
-  }
-  .choice-meta .ct,
-  .choice-meta .cd {
-    display: none;
-  }
-  .choice-meta .cr-eyebrow {
-    display: block;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--text-3);
-  }
-  .choice-meta .cr-eyebrow.plus {
-    color: var(--success);
-    text-transform: none;
-    letter-spacing: 0;
-    font-size: 0.8rem;
-  }
-  .choice-meta .cr-eyebrow.plus .ac {
-    color: var(--accent);
-    font-weight: 700;
-  }
-  .choice-price {
-    grid-area: price;
-    display: flex;
-    align-items: baseline;
-    margin-inline-start: 0;
-    text-align: start;
-  }
-  .choice-price .cp-now {
-    font-size: 1.6rem;
-    font-weight: 800;
-    line-height: 1;
-    color: var(--text-1);
-  }
-  .choice-price .cp-was,
-  .choice-price .cp-disc {
-    display: none;
-  }
-
-  /* PRICE NOT FINAL — last row fused into the same container, darker strip */
-  .final-hint {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin: 0;
-    padding-block: 11px;
-    padding-inline: 14px;
-    background: var(--surface-3);
-    border: 1px solid var(--border-strong);
-    border-block-start: none;
-    border-end-start-radius: var(--r-md);
-    border-end-end-radius: var(--r-md);
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-3);
-  }
-  .final-hint .fh-full {
-    display: none;
-  }
-  .final-hint .fh-short {
-    display: inline;
-    order: 1;
-  }
-  .final-hint > svg {
-    order: 2;
-    margin-inline-start: auto;
   }
 
   /* ---- 7. Promo strip under breadcrumb ---- */

@@ -846,6 +846,7 @@ export default function Page() {
           </button>
         </div>
         <button className="btn btn-primary btn-block"><I.Cart size={18} /> Add to cart</button>
+        <span className="mb-note"><I.Info size={13} /> Price not final</span>
       </div>
 
       {/* COUNTRY RESTRICTIONS MODAL */}
