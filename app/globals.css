@@ -1245,7 +1245,7 @@ ol {
   place-items: center;
   flex: none;
 }
-.upsell > span:last-child {
+.upsell > .u-text {
   display: flex;
   flex-direction: column;
   min-inline-size: 0;
@@ -1452,7 +1452,21 @@ ol {
 }
 
 /* ============================================================================
-   MOBILE STICKY BUY BAR
+   MOBILE-ONLY ELEMENTS — hidden on desktop, revealed in the <=760px block
+   ========================================================================== */
+.wishlist-heart,
+.mobile-facts,
+.mobile-edition-select,
+.upsell .u-chev,
+.promo-strip,
+.rr-link,
+.choice-meta .cr-eyebrow,
+.choice-price .cp-disc {
+  display: none;
+}
+
+/* ============================================================================
+   MOBILE STICKY BUY BAR — multi-row purpose-built bar
    ========================================================================== */
 .mobile-buybar {
   display: none;
@@ -1460,30 +1474,87 @@ ol {
   inset-inline: 0;
   inset-block-end: 0;
   z-index: 50;
-  background: rgba(14, 14, 16, 0.94);
-  backdrop-filter: blur(14px);
+  background: rgba(14, 14, 16, 0.96);
+  backdrop-filter: blur(16px);
   border-block-start: 1px solid var(--border-strong);
-  padding: 12px 16px;
-  padding-block-end: max(12px, env(safe-area-inset-bottom));
-  align-items: center;
-  gap: 14px;
+  flex-direction: column;
+  gap: 10px;
+  padding-block: 0 max(10px, env(safe-area-inset-bottom));
 }
-.mobile-buybar .mb-price {
+.mobile-buybar .mb-soldby {
+  text-align: center;
+  background: var(--surface-2);
+  border-block-end: 1px solid var(--border);
+  color: var(--text-3);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding-block: 6px;
+}
+.mobile-buybar .mb-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding-inline: 12px;
+}
+.mobile-buybar .mb-choice {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  text-align: start;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  padding-block: 9px;
+  padding-inline: 11px;
+  min-inline-size: 0;
+  transition: border-color 0.16s ease, background 0.16s ease;
 }
-.mobile-buybar .mb-now {
-  font-family: var(--font-display);
+.mobile-buybar .mb-choice[aria-checked='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.mobile-buybar .mb-tag {
+  font-size: 0.66rem;
   font-weight: 700;
-  font-size: 1.2rem;
+  color: var(--text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-inline-size: 100%;
+}
+.mobile-buybar .mb-tag.plus {
+  color: var(--success);
+}
+.mobile-buybar .mb-was-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 .mobile-buybar .mb-was {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--text-3);
   text-decoration: line-through;
 }
-.mobile-buybar .btn {
-  margin-inline-start: auto;
+.mobile-buybar .mb-disc {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--success);
+  background: var(--success-soft);
+  padding-block: 1px;
+  padding-inline: 5px;
+  border-radius: var(--r-xs);
+}
+.mobile-buybar .mb-now {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.3rem;
+  line-height: 1.05;
+  color: var(--text-1);
+}
+.mobile-buybar > .btn {
+  margin-inline: 12px;
 }
 
 /* ============================================================================
@@ -1506,39 +1577,452 @@ ol {
     order: 1;
   }
 }
-@media (max-width: 720px) {
-  .hero {
-    grid-template-columns: 132px minmax(0, 1fr);
-    gap: 16px;
-  }
-  .facts-grid {
-    grid-template-columns: 1fr;
-  }
+@media (max-width: 760px) {
   .header-search {
     display: none;
   }
-  .offer {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-  .offer-prices {
-    justify-content: space-between;
-    inline-size: 100%;
-  }
-  .offer-actions {
-    inline-size: 100%;
-  }
-  .offer-actions .btn:not(.btn-icon) {
-    flex: 1;
-  }
   .section {
-    padding: 18px;
-  }
-  .mobile-buybar {
-    display: flex;
+    padding: 16px;
   }
   .page {
-    padding-block-end: 96px;
+    padding-block: 12px;
+    padding-block-end: 216px; /* clears the taller multi-row sticky bar */
+  }
+
+  /* ---- Interleave content + sidebar into one purpose-built column ---- */
+  /* ---- 8. Tighter vertical rhythm: tight base, larger gaps at majors ---- */
+  .layout {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sec-offers,
+  .sec-shots,
+  .sec-related,
+  .content > .section:not(.sec-selectors):not(.sec-offers) {
+    margin-block-start: 12px;
+  }
+  .content,
+  .sidebar {
+    display: contents;
+  }
+  .content > *,
+  .sidebar > * {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+  .content > * {
+    order: 6;
+  }
+  .hero {
+    order: 1;
+  }
+  .buybox {
+    order: 2;
+  }
+  .mobile-facts {
+    order: 3;
+  }
+  .sec-selectors {
+    order: 4;
+  }
+  .sec-offers {
+    order: 5;
+  }
+  .sec-shots {
+    order: 7;
+  }
+  .sec-related {
+    order: 8;
+  }
+  .offers-pill {
+    display: none;
+  }
+
+  /* ---- 1. Compact hero row ---- */
+  .hero {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .cover {
+    inline-size: 116px;
+    flex: none;
+    box-shadow: var(--shadow-md);
+  }
+  .cover .cover-tag {
+    display: none;
+  }
+  .hero-body {
+    flex: 1;
+    min-inline-size: 0;
+    gap: 10px;
+    padding-block-start: 2px;
+  }
+  .hero-tags,
+  .facts-grid {
+    display: none;
+  }
+  .hero-body .display-xl {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .rating-row {
+    gap: 8px;
+    font-size: 0.8rem;
+  }
+  .rating-row .rating-score {
+    font-size: 0.95rem;
+  }
+  .rating-row .rr-reviews,
+  .rating-row .rr-sep,
+  .rating-row .rr-pub {
+    display: none;
+  }
+  .rating-row .rr-link {
+    display: inline;
+    color: var(--text-2);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .wishlist-heart {
+    display: grid;
+    place-items: center;
+    inline-size: 40px;
+    block-size: 40px;
+    flex: none;
+    border-radius: var(--r-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    color: var(--text-2);
+  }
+
+  /* ---- 2. Buy box ---- */
+  .buybox {
+    padding: 16px;
+  }
+  .buybox-actions {
+    grid-template-columns: 1fr;
+  }
+  .buybox-actions .btn-icon {
+    display: none;
+  }
+
+  /* ---- 1. Price hierarchy: eyebrow + loud price + struck + discount pill ---- */
+  .choice-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'meta radio'
+      'price radio';
+    column-gap: 12px;
+    row-gap: 6px;
+    align-items: center;
+    padding-block: 14px;
+    padding-inline: 14px;
+  }
+  .choice-row .radio-dot {
+    grid-area: radio;
+    align-self: center;
+  }
+  .choice-meta {
+    grid-area: meta;
+    gap: 0;
+  }
+  .choice-meta .ct,
+  .choice-meta .cd {
+    display: none;
+  }
+  .choice-meta .cr-eyebrow {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .choice-meta .cr-eyebrow.plus {
+    color: var(--success);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .choice-price {
+    grid-area: price;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-inline-start: 0;
+    text-align: start;
+  }
+  .choice-price .cp-now {
+    font-size: 1.7rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .choice-price .cp-was {
+    font-size: 0.82rem;
+  }
+  .choice-price .cp-disc {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--success);
+    background: var(--success-soft);
+    padding-block: 2px;
+    padding-inline: 6px;
+    border-radius: var(--r-xs);
+    align-self: center;
+  }
+
+  /* ---- 7. Promo strip under breadcrumb ---- */
+  .promo-strip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    inline-size: 100%;
+    margin-block: 10px 2px;
+    padding-block: 10px;
+    padding-inline: 14px;
+    background: var(--accent-soft);
+    border: 1px solid var(--border-accent);
+    border-radius: var(--r-md);
+    text-align: start;
+  }
+  .promo-strip .ps-ic {
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    flex: none;
+  }
+  .promo-strip .ps-text {
+    flex: 1;
+    min-inline-size: 0;
+    font-size: 0.8rem;
+    color: var(--text-1);
+  }
+  .promo-strip .ps-text strong {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .promo-strip .ps-chev {
+    color: var(--accent);
+    flex: none;
+  }
+
+  /* ---- 3. Plus upsell as a single-line banner ---- */
+  .upsell {
+    align-items: center;
+  }
+  .upsell .u-sub {
+    display: none;
+  }
+  .upsell .u-chev {
+    display: block;
+    margin-inline-start: auto;
+    color: var(--text-3);
+    flex: none;
+  }
+
+  /* ---- 5. Facts as full-width list rows with semantic icon tiles ---- */
+  .mobile-facts {
+    display: block;
+  }
+  .mfacts-card {
+    padding-inline: 14px;
+  }
+  .mfact {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-block: 11px;
+    border-block-end: 1px solid var(--border);
+  }
+  .mfact:last-child {
+    border-block-end: none;
+  }
+  .mf-tile {
+    inline-size: 34px;
+    block-size: 34px;
+    border-radius: var(--r-sm);
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+  .mf-tile.ok {
+    background: var(--success-soft);
+    color: var(--success);
+  }
+  .mf-tile.bad {
+    background: rgba(240, 80, 58, 0.14);
+    color: var(--danger);
+  }
+  .mf-tile.accent {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .mf-tile.neutral {
+    background: var(--surface-3);
+    color: var(--text-2);
+  }
+  .mf-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex: 1;
+    min-inline-size: 0;
+  }
+  .mf-label {
+    color: var(--text-3);
+    font-size: 0.8rem;
+  }
+  .mf-value {
+    font-weight: 700;
+    color: var(--text-1);
+    font-size: 0.9rem;
+    text-align: end;
+  }
+  .mfact.bad .mf-value {
+    color: var(--danger);
+  }
+  .mf-info {
+    display: grid;
+    place-items: center;
+    flex: none;
+    padding: 2px;
+    color: var(--text-3);
+  }
+
+  /* ---- 4. Important notes warning row ---- */
+  .notes-row {
+    margin-block-start: 10px;
+    background: rgba(245, 196, 81, 0.1);
+    border: 1px solid rgba(245, 196, 81, 0.35);
+    border-radius: var(--r-md);
+    overflow: hidden;
+  }
+  .notes-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    inline-size: 100%;
+    padding-block: 12px;
+    padding-inline: 14px;
+    text-align: start;
+  }
+  .notes-ic {
+    display: grid;
+    place-items: center;
+    color: var(--warning);
+    flex: none;
+  }
+  .notes-title {
+    font-weight: 600;
+    font-size: 0.84rem;
+    color: var(--text-1);
+  }
+  .notes-chev {
+    margin-inline-start: auto;
+    color: var(--warning);
+    flex: none;
+    transition: transform 0.18s ease;
+  }
+  .notes-chev.up {
+    transform: rotate(180deg);
+  }
+  .notes-body {
+    padding-block: 0 12px;
+    padding-inline: 14px;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--text-2);
+  }
+
+  /* ---- 6. Trust strip as one continuous divided row ---- */
+  .trust-strip {
+    gap: 0;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    overflow: hidden;
+  }
+  .trust-cell {
+    border: none;
+    border-radius: 0;
+    border-inline-start: 1px solid var(--border);
+  }
+  .trust-cell:first-child {
+    border-inline-start: none;
+  }
+
+  /* ---- 6. Region + Edition as stacked full-width dropdowns ---- */
+  .selectors {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .edition-grid {
+    display: none;
+  }
+  .mobile-edition-select {
+    display: flex;
+  }
+
+  /* ---- 7. Offer rows reflow to two-line blocks ---- */
+  .offer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .offer .seller {
+    flex: 1 0 100%;
+  }
+  .offer-prices {
+    flex: 1;
+    justify-content: space-between;
+    gap: 12px;
+    min-inline-size: 0;
+  }
+  .offer-actions {
+    flex: none;
+  }
+  .offer.featured {
+    margin-block-start: 16px;
+  }
+
+  /* ---- 8. Screenshots become a horizontal snap rail ---- */
+  .shots {
+    display: flex;
+    grid-template-columns: none;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: -2px;
+    padding-block-end: 6px;
+    scrollbar-width: none;
+  }
+  .shots::-webkit-scrollbar {
+    display: none;
+  }
+  .shot {
+    flex: 0 0 42vw;
+    scroll-snap-align: start;
+  }
+  .shot.wide {
+    grid-column: auto;
+  }
+
+  /* ---- 9. Related rail ~2.2 cards visible ---- */
+  .related-card {
+    flex: 0 0 42vw;
+  }
+
+  /* ---- 10. Sticky multi-row buy bar ---- */
+  .mobile-buybar {
+    display: flex;
   }
 }
 @media (max-width: 460px) {
