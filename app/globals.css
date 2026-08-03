@@ -723,6 +723,11 @@ ol {
   border-radius: 50%;
   background: var(--accent);
 }
+.edition-meta {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
 .edition-meta .name {
   font-family: var(--font-display);
   font-weight: 700;
@@ -937,10 +942,12 @@ ol {
   margin-block-start: 2px;
 }
 .feature .ft {
+  display: block;
   font-weight: 600;
   font-size: 0.92rem;
 }
 .feature .fd {
+  display: block;
   color: var(--text-3);
   font-size: 0.82rem;
 }
@@ -1171,6 +1178,9 @@ ol {
   background: var(--accent);
 }
 .choice-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   min-inline-size: 0;
 }
 .choice-meta .ct {
@@ -1235,13 +1245,21 @@ ol {
   place-items: center;
   flex: none;
 }
+.upsell > span:last-child {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
 .upsell .u-title {
+  display: block;
   font-weight: 700;
   font-size: 0.86rem;
 }
 .upsell .u-sub {
+  display: block;
   color: var(--text-2);
   font-size: 0.74rem;
+  line-height: 1.35;
 }
 
 .trust-strip {

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 /* ============================================================================
    ICONS — 20px inline SVG set (no emoji icons)
@@ -235,6 +235,18 @@ export default function Page() {
   const [lightbox, setLightbox] = useState<number | null>(null)
   const [query, setQuery] = useState('')
 
+  useEffect(() => {
+    if (!showCountries && lightbox === null) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setShowCountries(false)
+        setLightbox(null)
+      }
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [showCountries, lightbox])
+
   const filteredCountries = COUNTRIES.filter(
     (c) => c.name.toLowerCase().includes(query.toLowerCase()) || c.code.toLowerCase().includes(query.toLowerCase()),
   )
@@ -292,7 +304,7 @@ export default function Page() {
                 <div className="rating-row">
                   <Stars value={PRODUCT.score} />
                   <span className="rating-score tabular">{PRODUCT.score.toFixed(1)}</span>
-                  <span className="muted">{PRODUCT.reviews.toLocaleString()} verified reviews</span>
+                  <span className="muted">{PRODUCT.reviews.toLocaleString('en-US')} verified reviews</span>
                   <span className="sep" aria-hidden="true">·</span>
                   <span className="muted">by {PRODUCT.publisher}</span>
                 </div>
