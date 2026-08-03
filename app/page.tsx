@@ -228,7 +228,7 @@ const REGIONS = [
   { flag: '🇬🇧', label: 'United Kingdom' },
 ]
 
-const SCREENSHOTS = 6
+  const SCREENSHOTS = 6
 
 /* Small reusable star renderer */
 function Stars({ value }: { value: number }) {
@@ -670,6 +670,42 @@ export default function Page() {
               </ol>
             </section>
 
+            {/* MEDIA */}
+            <section className="section sec-shots" aria-labelledby="shots-title">
+              <div className="section-head"><h2 id="shots-title" className="h2">Media</h2></div>
+              <div className="shots">
+                {/* TRAILER — FULL WIDTH */}
+                <button
+                  className="shot trailer"
+                  onClick={() => setLightbox('video')}
+                  aria-label="Open official trailer in lightbox"
+                >
+                  <img src="https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg" alt="Official trailer thumbnail" />
+                  <span className="trailer-scrim" aria-hidden="true" />
+                  <span className="trailer-play" aria-hidden="true"><I.Play size={24} /></span>
+                  <span className="trailer-badge" aria-hidden="true">Official Trailer</span>
+                </button>
+                
+                {/* SCREENSHOTS — 3-COLUMN GRID */}
+                {Array.from({ length: Math.min(SCREENSHOTS, 6) }).map((_, i) => {
+                  const isLastVisible = i === Math.min(SCREENSHOTS, 6) - 1 && SCREENSHOTS > 6;
+                  return (
+                    <button
+                      key={i}
+                      className={`shot${isLastVisible ? ' with-overlay' : ''}`}
+                      onClick={() => isLastVisible ? setLightbox(`image-${i}`) : setLightbox(`image-${i}`)}
+                      aria-label={isLastVisible ? `View all ${SCREENSHOTS} screenshots` : `Open screenshot ${i + 1} in lightbox`}
+                    >
+                      <img src={`/placeholder.svg?height=360&width=640`} alt={`Gameplay screenshot ${i + 1}`} />
+                      {isLastVisible && SCREENSHOTS > 6 && (
+                        <span className="shot-overlay" aria-hidden="true">+{SCREENSHOTS - 6}</span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+
             {/* OTHER DETAILS */}
             <section className="section" aria-labelledby="det-title">
               <div className="section-head"><h2 id="det-title" className="h2">Other details</h2></div>
@@ -688,36 +724,6 @@ export default function Page() {
                     <span className="badge badge-neutral" key={l}>{l}</span>
                   ))}
                 </div>
-              </div>
-            </section>
-
-            {/* SCREENSHOTS */}
-            <section className="section sec-shots" aria-labelledby="shots-title">
-              <div className="section-head"><h2 id="shots-title" className="h2">Media</h2></div>
-              <div className="shots">
-                {/* TRAILER CARD */}
-                <button
-                  className="shot trailer"
-                  onClick={() => setLightbox('video')}
-                  aria-label="Open official trailer in lightbox"
-                >
-                  <img src="https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg" alt="Official trailer thumbnail" />
-                  <span className="trailer-scrim" aria-hidden="true" />
-                  <span className="trailer-play" aria-hidden="true"><I.Play size={32} /></span>
-                  <span className="trailer-badge" aria-hidden="true">Official Trailer</span>
-                </button>
-                
-                {/* SCREENSHOTS */}
-                {Array.from({ length: SCREENSHOTS }).map((_, i) => (
-                  <button
-                    key={i}
-                    className={`shot${i === 0 ? ' wide' : ''}`}
-                    onClick={() => setLightbox(`image-${i}`)}
-                    aria-label={`Open screenshot ${i + 1} in lightbox`}
-                  >
-                    <img src={`/placeholder.svg?height=360&width=640`} alt={`Gameplay screenshot ${i + 1}`} />
-                  </button>
-                ))}
               </div>
             </section>
 
@@ -830,6 +836,24 @@ export default function Page() {
               </span>
               <span className="op-price tabular">$27.49</span>
             </button>
+          </aside>
+
+          {/* SELLER CARD — visible on desktop only */}
+          <aside className="seller-card">
+            <div className="sc-header">
+              <div className="sc-avatar" aria-hidden="true">{FEATURED.initials}</div>
+              <div className="sc-name">{FEATURED.name}</div>
+              <span className="sc-tick" aria-hidden="true"><I.Check size={14} /></span>
+            </div>
+            <div className="sc-row">
+              <span className="sc-label">Rating</span>
+              <span className="sc-value"><Stars value={FEATURED.rating} /> {FEATURED.rating}</span>
+            </div>
+            <div className="sc-row">
+              <span className="sc-label">Sales</span>
+              <span className="sc-value tabular">{FEATURED.sales}</span>
+            </div>
+            <a href="#" className="btn btn-secondary btn-sm btn-block">View store</a>
           </aside>
         </div>
       </div>
