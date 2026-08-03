@@ -652,24 +652,6 @@ export default function Page() {
               </ul>
             </section>
 
-            {/* ACTIVATION */}
-            <section className="section" aria-labelledby="act-title">
-              <div className="section-head">
-                <div>
-                  <h2 id="act-title" className="h2">How to activate</h2>
-                  <p className="sub">Steam · Global key</p>
-                </div>
-              </div>
-              <ol className="steps">
-                {STEPS.map((s, i) => (
-                  <li className="step" key={i}>
-                    <span className="step-num" aria-hidden="true" />
-                    <p>{s}</p>
-                  </li>
-                ))}
-              </ol>
-            </section>
-
             {/* MEDIA */}
             <section className="section sec-shots" aria-labelledby="shots-title">
               <div className="section-head"><h2 id="shots-title" className="h2">Media</h2></div>
@@ -704,6 +686,24 @@ export default function Page() {
                   );
                 })}
               </div>
+            </section>
+
+            {/* ACTIVATION */}
+            <section className="section" aria-labelledby="act-title">
+              <div className="section-head">
+                <div>
+                  <h2 id="act-title" className="h2">How to activate</h2>
+                  <p className="sub">Steam · Global key</p>
+                </div>
+              </div>
+              <ol className="steps">
+                {STEPS.map((s, i) => (
+                  <li className="step" key={i}>
+                    <span className="step-num" aria-hidden="true" />
+                    <p>{s}</p>
+                  </li>
+                ))}
+              </ol>
             </section>
 
             {/* OTHER DETAILS */}
