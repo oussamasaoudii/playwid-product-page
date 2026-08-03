@@ -1250,7 +1250,7 @@ ol {
   scroll-snap-align: start;
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: var(--r-md);
+  border-radius: 16px;
   overflow: visible;
   display: flex;
   flex-direction: column;
@@ -1265,6 +1265,7 @@ ol {
   overflow: hidden;
   background: var(--surface-3);
   flex: 0 0 auto;
+  border-radius: 14px 14px 0 0;
 }
 .related-card .thumb img {
   inline-size: 100%;
