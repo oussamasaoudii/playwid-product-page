@@ -1461,7 +1461,8 @@ ol {
 .promo-strip,
 .rr-link,
 .choice-meta .cr-eyebrow,
-.choice-price .cp-disc {
+.choice-price .cp-disc,
+.final-hint .fh-short {
   display: none;
 }
 
@@ -1556,6 +1557,20 @@ ol {
 .mobile-buybar > .btn {
   margin-inline: 12px;
 }
+.mobile-buybar .mb-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-block-start: -4px;
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.mobile-buybar .mb-note svg {
+  flex: none;
+}
 
 /* ============================================================================
    RESPONSIVE
@@ -1586,7 +1601,7 @@ ol {
   }
   .page {
     padding-block: 12px;
-    padding-block-end: 216px; /* clears the taller multi-row sticky bar */
+    padding-block-end: 236px; /* clears the taller multi-row sticky bar + note */
   }
 
   /* ---- Interleave content + sidebar into one purpose-built column ---- */
@@ -1607,33 +1622,39 @@ ol {
     display: contents;
   }
   .content > *,
-  .sidebar > * {
+  .sidebar > *,
+  .buybox > * {
     min-inline-size: 0;
     max-inline-size: 100%;
   }
+  /* k4g reflow: promo → hero → facts (+notes) → trust → Plus → selectors →
+     offers → bundle/desc/features/activation/details → screenshots → related */
   .content > * {
-    order: 6;
+    order: 7;
   }
   .hero {
     order: 1;
   }
-  .buybox {
+  .mobile-facts {
     order: 2;
   }
-  .mobile-facts {
+  .trust-strip {
     order: 3;
   }
-  .sec-selectors {
+  .upsell {
     order: 4;
   }
-  .sec-offers {
+  .sec-selectors {
     order: 5;
   }
+  .sec-offers {
+    order: 6;
+  }
   .sec-shots {
-    order: 7;
+    order: 8;
   }
   .sec-related {
-    order: 8;
+    order: 9;
   }
   .offers-pill {
     display: none;
@@ -1698,83 +1719,18 @@ ol {
     color: var(--text-2);
   }
 
-  /* ---- 2. Buy box ---- */
+  /* ---- k4g pattern: no in-page price card on mobile; the sticky bar carries
+     the whole purchase decision. Dissolve the buy box so its Plus banner and
+     trust strip reflow as independent rows. ---- */
   .buybox {
-    padding: 16px;
+    display: contents;
   }
-  .buybox-actions {
-    grid-template-columns: 1fr;
-  }
-  .buybox-actions .btn-icon {
+  .buybox-head,
+  .price-choice,
+  .final-hint,
+  .buybox-actions,
+  .buybox > .btn-secondary {
     display: none;
-  }
-
-  /* ---- 1. Price hierarchy: eyebrow + loud price + struck + discount pill ---- */
-  .choice-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      'meta radio'
-      'price radio';
-    column-gap: 12px;
-    row-gap: 6px;
-    align-items: center;
-    padding-block: 14px;
-    padding-inline: 14px;
-  }
-  .choice-row .radio-dot {
-    grid-area: radio;
-    align-self: center;
-  }
-  .choice-meta {
-    grid-area: meta;
-    gap: 0;
-  }
-  .choice-meta .ct,
-  .choice-meta .cd {
-    display: none;
-  }
-  .choice-meta .cr-eyebrow {
-    display: block;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--text-3);
-  }
-  .choice-meta .cr-eyebrow.plus {
-    color: var(--success);
-    text-transform: none;
-    letter-spacing: 0;
-  }
-  .choice-price {
-    grid-area: price;
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-inline-start: 0;
-    text-align: start;
-  }
-  .choice-price .cp-now {
-    font-size: 1.7rem;
-    font-weight: 800;
-    line-height: 1;
-  }
-  .choice-price .cp-was {
-    font-size: 0.82rem;
-  }
-  .choice-price .cp-disc {
-    display: inline-flex;
-    align-items: center;
-    font-size: 0.7rem;
-    font-weight: 700;
-    color: var(--success);
-    background: var(--success-soft);
-    padding-block: 2px;
-    padding-inline: 6px;
-    border-radius: var(--r-xs);
-    align-self: center;
   }
 
   /* ---- 7. Promo strip under breadcrumb ---- */
@@ -1824,6 +1780,9 @@ ol {
     margin-inline-start: auto;
     color: var(--text-3);
     flex: none;
+  }
+  [dir='rtl'] .upsell .u-chev {
+    transform: scaleX(-1);
   }
 
   /* ---- 5. Facts as full-width list rows with semantic icon tiles ---- */

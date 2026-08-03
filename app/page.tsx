@@ -80,6 +80,11 @@ const I = {
       <path d="m6 9 6 6 6-6" />
     </svg>
   ),
+  ChevronRight: ({ size = 18 }: IconProps) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="m9 6 6 6-6 6" />
+    </svg>
+  ),
   Search: ({ size = 18 }: IconProps) => (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <circle cx="11" cy="11" r="7" /><path d="m20 20-3.2-3.2" />
@@ -738,7 +743,7 @@ export default function Page() {
                   <span className="choice-meta">
                     <span className="ct"><I.Crown size={15} /> Playwid Plus</span>
                     <span className="cd">Members save an extra 9%</span>
-                    <span className="cr-eyebrow plus">Save 9% with Plus</span>
+                    <span className="cr-eyebrow plus">Save 9% with <span className="ac">Plus</span></span>
                   </span>
                   <span className="choice-price">
                     <span className="cp-now accent tabular">$23.99</span>
@@ -768,7 +773,11 @@ export default function Page() {
                 </button>
               </div>
 
-              <p className="final-hint"><I.Info /> Price is not final — taxes are calculated at checkout.</p>
+              <p className="final-hint">
+                <I.Info />
+                <span className="fh-full">Price is not final — taxes are calculated at checkout.</span>
+                <span className="fh-short">Price not final</span>
+              </p>
 
               <div className="buybox-actions">
                 <button className="btn-icon" aria-label="Add to cart"><I.Cart /></button>
@@ -782,7 +791,7 @@ export default function Page() {
                   <span className="u-title">Join Playwid Plus</span>
                   <span className="u-sub">Unlock member pricing on every order for $2.99/mo.</span>
                 </span>
-                <span className="u-chev" aria-hidden="true"><I.Chevron size={18} /></span>
+                <span className="u-chev" aria-hidden="true"><I.ChevronRight size={18} /></span>
               </div>
 
               <div className="trust-strip">
@@ -837,6 +846,7 @@ export default function Page() {
           </button>
         </div>
         <button className="btn btn-primary btn-block"><I.Cart size={18} /> Add to cart</button>
+        <span className="mb-note"><I.Info size={13} /> Price not final</span>
       </div>
 
       {/* COUNTRY RESTRICTIONS MODAL */}
