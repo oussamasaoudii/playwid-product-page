@@ -674,7 +674,7 @@ export default function Page() {
             <section className="section sec-shots" aria-labelledby="shots-title">
               <div className="section-head"><h2 id="shots-title" className="h2">Media</h2></div>
               <div className="shots">
-                {/* TRAILER — FULL WIDTH */}
+                {/* TRAILER — 2x2 grid (left, spans 2 rows) */}
                 <button
                   className="shot trailer"
                   onClick={() => setLightbox('video')}
@@ -686,19 +686,19 @@ export default function Page() {
                   <span className="trailer-badge" aria-hidden="true">Official Trailer</span>
                 </button>
                 
-                {/* SCREENSHOTS — 3-COLUMN GRID */}
-                {Array.from({ length: Math.min(SCREENSHOTS, 6) }).map((_, i) => {
-                  const isLastVisible = i === Math.min(SCREENSHOTS, 6) - 1 && SCREENSHOTS > 6;
+                {/* SCREENSHOTS — mosaic layout: 2 on right (row 1-2), then 3 below */}
+                {Array.from({ length: Math.min(SCREENSHOTS, 5) }).map((_, i) => {
+                  const isLastVisible = i === Math.min(SCREENSHOTS, 5) - 1 && SCREENSHOTS > 5;
                   return (
                     <button
                       key={i}
                       className={`shot${isLastVisible ? ' with-overlay' : ''}`}
-                      onClick={() => isLastVisible ? setLightbox(`image-${i}`) : setLightbox(`image-${i}`)}
+                      onClick={() => setLightbox(`image-${i}`)}
                       aria-label={isLastVisible ? `View all ${SCREENSHOTS} screenshots` : `Open screenshot ${i + 1} in lightbox`}
                     >
                       <img src={`/placeholder.svg?height=360&width=640`} alt={`Gameplay screenshot ${i + 1}`} />
-                      {isLastVisible && SCREENSHOTS > 6 && (
-                        <span className="shot-overlay" aria-hidden="true">+{SCREENSHOTS - 6}</span>
+                      {isLastVisible && SCREENSHOTS > 5 && (
+                        <span className="shot-overlay" aria-hidden="true">+{SCREENSHOTS - 5}</span>
                       )}
                     </button>
                   );
