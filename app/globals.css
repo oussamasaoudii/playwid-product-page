@@ -1246,12 +1246,14 @@ ol {
   border-radius: var(--r-pill);
 }
 .related-card {
-  flex: 0 0 176px;
+  flex: 0 0 200px;
   scroll-snap-align: start;
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: var(--r-md);
-  overflow: hidden;
+  border-radius: 16px;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
   transition: border-color 0.16s ease, transform 0.16s ease;
 }
 .related-card:hover {
@@ -1262,6 +1264,8 @@ ol {
   aspect-ratio: 3 / 4;
   overflow: hidden;
   background: var(--surface-3);
+  flex: 0 0 auto;
+  border-radius: 14px 14px 0 0;
 }
 .related-card .thumb img {
   inline-size: 100%;
@@ -1270,23 +1274,63 @@ ol {
 }
 .related-card .info {
   padding: 12px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
 }
 .related-card .r-name {
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.85rem;
+  line-height: 1.3;
+  color: var(--text-1);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  margin-block-end: 4px;
 }
 .related-card .r-plat {
   color: var(--text-3);
-  font-size: 0.72rem;
-  margin-block: 2px 8px;
+  font-size: 0.7rem;
+  margin-block: 0 10px;
 }
-.related-card .r-foot {
+.related-card .r-pricing {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-block-end: 10px;
+}
+.related-card .price-old {
+  font-size: 0.75rem;
+  color: var(--text-3);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.related-card .price-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 6px;
+}
+.related-card .price-now {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--text-1);
+}
+.related-card .discount-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: white;
+  background: var(--success);
+  padding-inline: 6px;
+  padding-block: 3px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.related-card .btn {
+  margin-block-start: 8px;
 }
 
 /* ============================================================================
