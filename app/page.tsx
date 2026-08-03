@@ -105,6 +105,11 @@ const I = {
       <path d="M6 4v16l14-8L6 4Z" />
     </svg>
   ),
+  Heart: ({ size = 22 }: IconProps) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 20.5 4.2 12.6a4.6 4.6 0 0 1 6.5-6.5l1.3 1.3 1.3-1.3a4.6 4.6 0 0 1 6.5 6.5L12 20.5Z" />
+    </svg>
+  ),
 }
 
 /* ============================================================================
@@ -304,8 +309,8 @@ export default function Page() {
                 <div className="rating-row">
                   <Stars value={PRODUCT.score} />
                   <span className="rating-score tabular">{PRODUCT.score.toFixed(1)}</span>
-                  <span className="muted">{PRODUCT.reviews.toLocaleString('en-US')} verified reviews</span>
-                  <span className="sep" aria-hidden="true">·</span>
+                  <span className="muted rr-reviews">{PRODUCT.reviews.toLocaleString('en-US')} verified reviews</span>
+                  <span className="sep rr-sep" aria-hidden="true">·</span>
                   <span className="muted">by {PRODUCT.publisher}</span>
                 </div>
                 <div className="facts-grid">
@@ -320,10 +325,33 @@ export default function Page() {
                   ))}
                 </div>
               </div>
+              <button className="wishlist-heart" type="button" aria-label="Add to wishlist">
+                <I.Heart />
+              </button>
+            </section>
+
+            {/* MOBILE FACTS — full-width list rows (mobile only) */}
+            <section className="mobile-facts card" aria-label="Product facts">
+              <div className="mfact">
+                <span className="mf-label"><I.Globe size={16} /> Can be activated in</span>
+                <span className="mf-value">United States</span>
+              </div>
+              <div className="mfact">
+                <span className="mf-label"><I.Tag size={16} /> Region</span>
+                <span className="mf-value">Global</span>
+              </div>
+              <div className="mfact">
+                <span className="mf-label"><I.Windows size={16} /> Platform</span>
+                <span className="mf-value">Steam</span>
+              </div>
+              <div className="mfact">
+                <span className="mf-label"><I.Windows size={16} /> Works on</span>
+                <span className="mf-value">Windows</span>
+              </div>
             </section>
 
             {/* REGION + EDITION SELECTORS */}
-            <section className="section" aria-label="Region and edition">
+            <section className="section sec-selectors" aria-label="Region and edition">
               <div className="selectors">
                 <div>
                   <div className="field-label">
@@ -366,12 +394,27 @@ export default function Page() {
                       </button>
                     ))}
                   </div>
+                  <label className="select mobile-edition-select">
+                    <select
+                      value={edition}
+                      onChange={(e) => setEdition(e.target.value)}
+                      aria-label="Select edition"
+                      style={{ all: 'unset', flex: 1, cursor: 'pointer' }}
+                    >
+                      {EDITIONS.map((e) => (
+                        <option key={e.id} value={e.id} style={{ color: '#000' }}>
+                          {e.name} — from ${e.from}
+                        </option>
+                      ))}
+                    </select>
+                    <span className="chev" aria-hidden="true"><I.Chevron /></span>
+                  </label>
                 </div>
               </div>
             </section>
 
             {/* OFFERS */}
-            <section className="section" aria-labelledby="offers-title">
+            <section className="section sec-offers" aria-labelledby="offers-title">
               <div className="section-head">
                 <div>
                   <h2 id="offers-title" className="h2">Offers from sellers</h2>
@@ -583,7 +626,7 @@ export default function Page() {
             </section>
 
             {/* SCREENSHOTS */}
-            <section className="section" aria-labelledby="shots-title">
+            <section className="section sec-shots" aria-labelledby="shots-title">
               <div className="section-head"><h2 id="shots-title" className="h2">Screenshots</h2></div>
               <div className="shots">
                 {Array.from({ length: SCREENSHOTS }).map((_, i) => (
@@ -600,7 +643,7 @@ export default function Page() {
             </section>
 
             {/* RELATED CAROUSEL */}
-            <section aria-labelledby="rel-title">
+            <section className="sec-related" aria-labelledby="rel-title">
               <div className="section-head" style={{ marginInline: 4 }}>
                 <h2 id="rel-title" className="h2">Related products</h2>
                 <button className="btn btn-ghost btn-sm">View all</button>
@@ -679,10 +722,11 @@ export default function Page() {
 
               <div className="upsell">
                 <span className="u-ic" aria-hidden="true"><I.Crown size={18} /></span>
-                <span>
+                <span className="u-text">
                   <span className="u-title">Join Playwid Plus</span>
                   <span className="u-sub">Unlock member pricing on every order for $2.99/mo.</span>
                 </span>
+                <span className="u-chev" aria-hidden="true"><I.Chevron size={18} /></span>
               </div>
 
               <div className="trust-strip">
@@ -705,12 +749,36 @@ export default function Page() {
 
       {/* MOBILE STICKY BUY BAR */}
       <div className="mobile-buybar">
-        <span className="mb-price">
-          <span className="mb-was tabular">$59.99</span>
-          <span className="mb-now accent tabular" style={{ color: 'var(--accent)' }}>$26.49</span>
-        </span>
-        <button className="btn-icon" aria-label="Add to cart"><I.Cart /></button>
-        <button className="btn btn-primary">Buy now</button>
+        <div className="mb-soldby">SOLD BY {FEATURED.name.toUpperCase()}</div>
+        <div className="mb-choices" role="radiogroup" aria-label="Choose a price plan">
+          <button
+            type="button"
+            role="radio"
+            aria-checked={priceRow === 'sub'}
+            className="mb-choice"
+            onClick={() => setPriceRow('sub')}
+          >
+            <span className="mb-radio" aria-hidden="true" />
+            <span className="mb-choice-meta">
+              <span className="mb-tag plus">Save 9% with Plus</span>
+              <span className="mb-choice-price tabular">${FEATURED.subNow}</span>
+            </span>
+          </button>
+          <button
+            type="button"
+            role="radio"
+            aria-checked={priceRow === 'standard'}
+            className="mb-choice"
+            onClick={() => setPriceRow('standard')}
+          >
+            <span className="mb-radio" aria-hidden="true" />
+            <span className="mb-choice-meta">
+              <span className="mb-tag">Lowest offer</span>
+              <span className="mb-choice-price tabular">${FEATURED.now}</span>
+            </span>
+          </button>
+        </div>
+        <button className="btn btn-primary btn-block"><I.Cart size={18} /> Add to cart</button>
       </div>
 
       {/* COUNTRY RESTRICTIONS MODAL */}
