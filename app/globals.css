@@ -1286,33 +1286,43 @@ ol {
 .related-card .r-plat {
   color: var(--text-3);
   font-size: 0.7rem;
-  margin-block: 0 8px;
+  margin-block: 0 10px;
 }
-.related-card .r-foot {
+.related-card .r-pricing {
   display: flex;
-  align-items: flex-end;
-  gap: 6px;
+  flex-direction: column;
+  gap: 4px;
+  margin-block-end: 10px;
 }
-.related-card .price-group {
+.related-card .price-old {
+  font-size: 0.75rem;
+  color: var(--text-3);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.related-card .price-row {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 6px;
-  flex: 1;
 }
 .related-card .price-now {
-  font-weight: 700;
-  font-size: 0.95rem;
+  font-weight: 800;
+  font-size: 1.05rem;
   color: var(--text-1);
 }
-.related-card .discount-pill {
+.related-card .discount-badge {
   font-size: 0.7rem;
   font-weight: 700;
-  color: var(--success);
-  background: rgba(34, 197, 94, 0.1);
-  padding-inline: 5px;
-  padding-block: 2px;
+  color: white;
+  background: var(--success);
+  padding-inline: 6px;
+  padding-block: 3px;
   border-radius: 3px;
   white-space: nowrap;
+}
+.related-card .btn {
+  margin-block-start: 8px;
 }
 
 /* ============================================================================

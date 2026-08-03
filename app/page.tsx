@@ -199,13 +199,13 @@ const STEPS = [
 const LANGUAGES = ['English', 'French', 'Italian', 'German', 'Spanish', 'Polish', 'Portuguese-BR', 'Russian', 'Japanese', 'Korean', 'Simplified Chinese', 'Turkish', 'Arabic']
 
 const RELATED = [
-  { t: 'Starfall Requiem', p: 'Steam · Global', now: '34.99', disc: 41 },
-  { t: 'Ironclad Dynasty II', p: 'Steam · Global', now: '19.99', disc: 60 },
-  { t: 'Hollow Meridian', p: 'Epic · Global', now: '24.49', disc: 38 },
-  { t: 'Vanguard: Prelude', p: 'Steam · Global', now: '9.99', disc: 50 },
-  { t: 'Ashen Covenant', p: 'Steam · EU', now: '29.90', disc: 45 },
-  { t: 'Nova Drifters', p: 'Steam · Global', now: '14.99', disc: 55 },
-  { t: 'Riftbreaker Saga', p: 'Xbox · Global', now: '39.99', disc: 33 },
+  { t: 'Starfall Requiem', p: 'Steam · Global', old: '59.99', now: '34.99', disc: 41 },
+  { t: 'Ironclad Dynasty II', p: 'Steam · Global', old: '49.99', now: '19.99', disc: 60 },
+  { t: 'Hollow Meridian', p: 'Epic · Global', old: '39.99', now: '24.49', disc: 38 },
+  { t: 'Vanguard: Prelude', p: 'Steam · Global', old: '19.99', now: '9.99', disc: 50 },
+  { t: 'Ashen Covenant', p: 'Steam · EU', old: '54.99', now: '29.90', disc: 45 },
+  { t: 'Nova Drifters', p: 'Steam · Global', old: '33.99', now: '14.99', disc: 55 },
+  { t: 'Riftbreaker Saga', p: 'Xbox · Global', old: '59.99', now: '39.99', disc: 33 },
 ]
 
 const COUNTRIES = [
@@ -740,12 +740,16 @@ export default function Page() {
                     <div className="info">
                       <h3 className="r-name">{r.t}</h3>
                       <div className="r-plat">{r.p}</div>
-                      <div className="r-foot">
-                        <div className="price-group">
+                      <div className="r-pricing">
+                        <span className="price-old tabular">${r.old}</span>
+                        <div className="price-row">
                           <span className="price-now tabular">${r.now}</span>
-                          <span className="discount-pill">-{r.disc}%</span>
+                          <span className="discount-badge">-{r.disc}%</span>
                         </div>
                       </div>
+                      <button className="btn btn-primary btn-sm btn-block">
+                        <I.Cart size={14} /> Buy now
+                      </button>
                     </div>
                   </article>
                 ))}
