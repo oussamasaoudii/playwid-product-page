@@ -110,6 +110,16 @@ const I = {
       <path d="M12 20.5 4.2 12.6a4.6 4.6 0 0 1 6.5-6.5l1.3 1.3 1.3-1.3a4.6 4.6 0 0 1 6.5 6.5L12 20.5Z" />
     </svg>
   ),
+  Warn: ({ size = 18 }: IconProps) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 3 2.5 20h19L12 3Z" /><path d="M12 10v4M12 17h.01" />
+    </svg>
+  ),
+  Ban: ({ size = 16 }: IconProps) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" /><path d="m5.6 5.6 12.8 12.8" />
+    </svg>
+  ),
 }
 
 /* ============================================================================
@@ -237,6 +247,7 @@ export default function Page() {
   const [region, setRegion] = useState(REGIONS[0].label)
   const [sort, setSort] = useState('price-asc')
   const [showCountries, setShowCountries] = useState(false)
+  const [notesOpen, setNotesOpen] = useState(false)
   const [lightbox, setLightbox] = useState<number | null>(null)
   const [query, setQuery] = useState('')
 
@@ -288,6 +299,15 @@ export default function Page() {
           <span className="current">{PRODUCT.title}</span>
         </nav>
 
+        {/* MOBILE PROMO STRIP */}
+        <button className="promo-strip" type="button">
+          <span className="ps-ic" aria-hidden="true"><I.Tag size={15} /></span>
+          <span className="ps-text">
+            Use code <strong>PLAYWID5</strong> for an extra 5% off
+          </span>
+          <span className="ps-chev" aria-hidden="true"><I.Chevron size={16} /></span>
+        </button>
+
         <div className="layout">
           {/* ============ MAIN CONTENT ============ */}
           <main className="content">
@@ -310,8 +330,9 @@ export default function Page() {
                   <Stars value={PRODUCT.score} />
                   <span className="rating-score tabular">{PRODUCT.score.toFixed(1)}</span>
                   <span className="muted rr-reviews">{PRODUCT.reviews.toLocaleString('en-US')} verified reviews</span>
+                  <a className="rr-link" href="#reviews">{PRODUCT.reviews.toLocaleString('en-US')} reviews</a>
                   <span className="sep rr-sep" aria-hidden="true">·</span>
-                  <span className="muted">by {PRODUCT.publisher}</span>
+                  <span className="muted rr-pub">by {PRODUCT.publisher}</span>
                 </div>
                 <div className="facts-grid">
                   {FACTS.map((f) => (
@@ -331,22 +352,53 @@ export default function Page() {
             </section>
 
             {/* MOBILE FACTS — full-width list rows (mobile only) */}
-            <section className="mobile-facts card" aria-label="Product facts">
-              <div className="mfact">
-                <span className="mf-label"><I.Globe size={16} /> Can be activated in</span>
-                <span className="mf-value">United States</span>
+            <section className="mobile-facts" aria-label="Product facts">
+              <div className="mfacts-card card">
+                <div className="mfact">
+                  <span className="mf-tile ok" aria-hidden="true"><I.Check size={16} /></span>
+                  <span className="mf-meta">
+                    <span className="mf-label">Can be activated in</span>
+                    <span className="mf-value">United States</span>
+                  </span>
+                  <button className="mf-info" type="button" aria-label="Activation info" onClick={() => setShowCountries(true)}><I.Info size={15} /></button>
+                </div>
+                <div className="mfact">
+                  <span className="mf-tile neutral" aria-hidden="true"><I.Globe size={16} /></span>
+                  <span className="mf-meta">
+                    <span className="mf-label">Region</span>
+                    <span className="mf-value">Global</span>
+                  </span>
+                  <button className="mf-info" type="button" aria-label="Region info" onClick={() => setShowCountries(true)}><I.Info size={15} /></button>
+                </div>
+                <div className="mfact">
+                  <span className="mf-tile accent" aria-hidden="true"><I.Windows size={16} /></span>
+                  <span className="mf-meta">
+                    <span className="mf-label">Platform</span>
+                    <span className="mf-value">Steam</span>
+                  </span>
+                </div>
+                <div className="mfact">
+                  <span className="mf-tile neutral" aria-hidden="true"><I.Gamepad size={16} /></span>
+                  <span className="mf-meta">
+                    <span className="mf-label">Works on</span>
+                    <span className="mf-value">Windows</span>
+                  </span>
+                </div>
               </div>
-              <div className="mfact">
-                <span className="mf-label"><I.Tag size={16} /> Region</span>
-                <span className="mf-value">Global</span>
-              </div>
-              <div className="mfact">
-                <span className="mf-label"><I.Windows size={16} /> Platform</span>
-                <span className="mf-value">Steam</span>
-              </div>
-              <div className="mfact">
-                <span className="mf-label"><I.Windows size={16} /> Works on</span>
-                <span className="mf-value">Windows</span>
+
+              {/* Important notes warning row */}
+              <div className={`notes-row${notesOpen ? ' open' : ''}`}>
+                <button className="notes-head" type="button" aria-expanded={notesOpen} onClick={() => setNotesOpen((v) => !v)}>
+                  <span className="notes-ic" aria-hidden="true"><I.Warn size={16} /></span>
+                  <span className="notes-title">See important notes (1)</span>
+                  <span className={`notes-chev${notesOpen ? ' up' : ''}`} aria-hidden="true"><I.Chevron size={16} /></span>
+                </button>
+                {notesOpen && (
+                  <p className="notes-body">
+                    This is a Steam key for the Global region. VPN activation is not required, but the key
+                    cannot be activated in restricted territories. Check the region list before purchase.
+                  </p>
+                )}
               </div>
             </section>
 
@@ -686,10 +738,12 @@ export default function Page() {
                   <span className="choice-meta">
                     <span className="ct"><I.Crown size={15} /> Playwid Plus</span>
                     <span className="cd">Members save an extra 9%</span>
+                    <span className="cr-eyebrow plus">Save 9% with Plus</span>
                   </span>
                   <span className="choice-price">
-                    <span className="cp-was tabular">$59.99</span>
                     <span className="cp-now accent tabular">$23.99</span>
+                    <span className="cp-was tabular">$59.99</span>
+                    <span className="cp-disc">-60%</span>
                   </span>
                 </button>
 
@@ -704,10 +758,12 @@ export default function Page() {
                   <span className="choice-meta">
                     <span className="ct">Standard price</span>
                     <span className="cd">No membership required</span>
+                    <span className="cr-eyebrow">Lowest offer</span>
                   </span>
                   <span className="choice-price">
-                    <span className="cp-was tabular">$59.99</span>
                     <span className="cp-now tabular">$26.49</span>
+                    <span className="cp-was tabular">$59.99</span>
+                    <span className="cp-disc">-56%</span>
                   </span>
                 </button>
               </div>
@@ -758,11 +814,12 @@ export default function Page() {
             className="mb-choice"
             onClick={() => setPriceRow('sub')}
           >
-            <span className="mb-radio" aria-hidden="true" />
-            <span className="mb-choice-meta">
-              <span className="mb-tag plus">Save 9% with Plus</span>
-              <span className="mb-choice-price tabular">${FEATURED.subNow}</span>
+            <span className="mb-tag plus">Save 9% with Plus</span>
+            <span className="mb-was-line">
+              <span className="mb-was tabular">${FEATURED.subWas}</span>
+              <span className="mb-disc">-60%</span>
             </span>
+            <span className="mb-now tabular">${FEATURED.subNow}</span>
           </button>
           <button
             type="button"
@@ -771,11 +828,12 @@ export default function Page() {
             className="mb-choice"
             onClick={() => setPriceRow('standard')}
           >
-            <span className="mb-radio" aria-hidden="true" />
-            <span className="mb-choice-meta">
-              <span className="mb-tag">Lowest offer</span>
-              <span className="mb-choice-price tabular">${FEATURED.now}</span>
+            <span className="mb-tag">Lowest offer</span>
+            <span className="mb-was-line">
+              <span className="mb-was tabular">${FEATURED.was}</span>
+              <span className="mb-disc">-{FEATURED.discount}%</span>
             </span>
+            <span className="mb-now tabular">${FEATURED.now}</span>
           </button>
         </div>
         <button className="btn btn-primary btn-block"><I.Cart size={18} /> Add to cart</button>
