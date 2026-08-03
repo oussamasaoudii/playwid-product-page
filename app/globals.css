@@ -1610,6 +1610,7 @@ ol {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    align-items: stretch;
   }
   .sec-offers,
   .sec-shots,
@@ -1624,8 +1625,8 @@ ol {
   .content > *,
   .sidebar > *,
   .buybox > * {
+    inline-size: 100%;
     min-inline-size: 0;
-    max-inline-size: 100%;
   }
   /* k4g reflow: promo → hero → facts (+notes) → trust → Plus → selectors →
      offers → bundle/desc/features/activation/details → screenshots → related */
