@@ -1058,7 +1058,8 @@ ol {
 .shots {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 11px;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 12px;
 }
 .shot {
   position: relative;
@@ -1084,7 +1085,7 @@ ol {
 /* Mosaic layout: trailer 2x2, right screenshots 2x1 each, bottom 3x1 */
 .shot.trailer {
   grid-column: 1 / 3;
-  grid-row: 1 / 3;
+  grid-row: span 2;
   aspect-ratio: 16 / 9;
 }
 .shot:nth-child(2) {
@@ -1563,7 +1564,11 @@ ol {
   border-block-end: none;
 }
 .country-row .c-flag {
-  font-size: 1.2rem;
+  inline-size: 28px;
+  block-size: 20px;
+  object-fit: cover;
+  border-radius: var(--r-xs);
+  flex: none;
 }
 .country-row .c-code {
   font-family: var(--font-display);
