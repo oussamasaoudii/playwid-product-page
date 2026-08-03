@@ -738,11 +738,13 @@ export default function Page() {
                   <article className="related-card" key={r.t}>
                     <span className="thumb"><img src={`/placeholder.svg?height=320&width=240`} alt={r.t} /></span>
                     <div className="info">
-                      <div className="r-name">{r.t}</div>
+                      <h3 className="r-name">{r.t}</h3>
                       <div className="r-plat">{r.p}</div>
                       <div className="r-foot">
-                        <span className="price-now tabular" style={{ fontSize: '1rem' }}>${r.now}</span>
-                        <span className="discount-pill">-{r.disc}%</span>
+                        <div className="price-group">
+                          <span className="price-now tabular">${r.now}</span>
+                          <span className="discount-pill">-{r.disc}%</span>
+                        </div>
                       </div>
                     </div>
                   </article>

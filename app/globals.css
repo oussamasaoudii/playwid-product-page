@@ -1272,21 +1272,47 @@ ol {
   padding: 12px;
 }
 .related-card .r-name {
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.85rem;
+  line-height: 1.3;
+  color: var(--text-1);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  margin-block-end: 4px;
 }
 .related-card .r-plat {
   color: var(--text-3);
-  font-size: 0.72rem;
-  margin-block: 2px 8px;
+  font-size: 0.7rem;
+  margin-block: 0 8px;
 }
 .related-card .r-foot {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  align-items: flex-end;
+  gap: 6px;
+}
+.related-card .price-group {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex: 1;
+}
+.related-card .price-now {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-1);
+}
+.related-card .discount-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--success);
+  background: rgba(34, 197, 94, 0.1);
+  padding-inline: 5px;
+  padding-block: 2px;
+  border-radius: 3px;
+  white-space: nowrap;
 }
 
 /* ============================================================================
