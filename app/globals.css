@@ -1461,7 +1461,8 @@ ol {
 .promo-strip,
 .rr-link,
 .choice-meta .cr-eyebrow,
-.choice-price .cp-disc {
+.choice-price .cp-disc,
+.final-hint .fh-short {
   display: none;
 }
 
@@ -1698,15 +1699,27 @@ ol {
     color: var(--text-2);
   }
 
-  /* ---- 2. Buy box — hide duplicate buttons (only sticky bar button shows) ---- */
+  /* ---- 1. Buy box — no in-page CTA on mobile; sticky bar is the only action ---- */
   .buybox {
     padding: 16px;
   }
-  .buybox-actions {
+  .buybox-head,
+  .buybox-actions,
+  .buybox > .btn-secondary {
     display: none;
   }
 
-  /* ---- 1. Price hierarchy: eyebrow + loud price + struck + discount pill ---- */
+  /* ---- 2. Calm Driffle-style selector: one bordered container, hairlines ---- */
+  .price-choice {
+    gap: 0;
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-md);
+    /* fuse with the PRICE NOT FINAL strip below */
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    border-block-end: none;
+  }
   .choice-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -1714,14 +1727,33 @@ ol {
       'meta radio'
       'price radio';
     column-gap: 12px;
-    row-gap: 6px;
+    row-gap: 5px;
     align-items: center;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    border-block-end: 1px solid var(--border);
     padding-block: 14px;
     padding-inline: 14px;
+  }
+  .choice-row:hover {
+    border-color: transparent;
+    border-block-end-color: var(--border);
+  }
+  .choice-row[aria-checked='true'] {
+    background: var(--accent-soft);
+    border-color: transparent;
+    border-block-end-color: var(--border);
   }
   .choice-row .radio-dot {
     grid-area: radio;
     align-self: center;
+    inline-size: 22px;
+    block-size: 22px;
+  }
+  .choice-row[aria-checked='true'] .radio-dot::after {
+    inline-size: 10px;
+    block-size: 10px;
   }
   .choice-meta {
     grid-area: meta;
@@ -1733,9 +1765,9 @@ ol {
   }
   .choice-meta .cr-eyebrow {
     display: block;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 700;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--text-3);
   }
@@ -1743,35 +1775,59 @@ ol {
     color: var(--success);
     text-transform: none;
     letter-spacing: 0;
+    font-size: 0.8rem;
+  }
+  .choice-meta .cr-eyebrow.plus .ac {
+    color: var(--accent);
+    font-weight: 700;
   }
   .choice-price {
     grid-area: price;
     display: flex;
     align-items: baseline;
-    flex-wrap: wrap;
-    gap: 8px;
     margin-inline-start: 0;
     text-align: start;
   }
   .choice-price .cp-now {
-    font-size: 1.7rem;
+    font-size: 1.6rem;
     font-weight: 800;
     line-height: 1;
+    color: var(--text-1);
   }
-  .choice-price .cp-was {
-    font-size: 0.82rem;
-  }
+  .choice-price .cp-was,
   .choice-price .cp-disc {
-    display: inline-flex;
+    display: none;
+  }
+
+  /* PRICE NOT FINAL — last row fused into the same container, darker strip */
+  .final-hint {
+    display: flex;
     align-items: center;
-    font-size: 0.7rem;
-    font-weight: 700;
-    color: var(--success);
-    background: var(--success-soft);
-    padding-block: 2px;
-    padding-inline: 6px;
-    border-radius: var(--r-xs);
-    align-self: center;
+    gap: 6px;
+    margin: 0;
+    padding-block: 11px;
+    padding-inline: 14px;
+    background: var(--surface-3);
+    border: 1px solid var(--border-strong);
+    border-block-start: none;
+    border-end-start-radius: var(--r-md);
+    border-end-end-radius: var(--r-md);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .final-hint .fh-full {
+    display: none;
+  }
+  .final-hint .fh-short {
+    display: inline;
+    order: 1;
+  }
+  .final-hint > svg {
+    order: 2;
+    margin-inline-start: auto;
   }
 
   /* ---- 7. Promo strip under breadcrumb ---- */
@@ -1821,6 +1877,9 @@ ol {
     margin-inline-start: auto;
     color: var(--text-3);
     flex: none;
+  }
+  [dir='rtl'] .upsell .u-chev {
+    transform: scaleX(-1);
   }
 
   /* ---- 5. Facts as full-width list rows with semantic icon tiles ---- */
