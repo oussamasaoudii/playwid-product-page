@@ -209,16 +209,16 @@ const RELATED = [
 ]
 
 const COUNTRIES = [
-  { flag: '🇺🇸', code: 'US', name: 'United States', ok: true },
-  { flag: '🇬🇧', code: 'GB', name: 'United Kingdom', ok: true },
-  { flag: '🇩🇪', code: 'DE', name: 'Germany', ok: true },
-  { flag: '🇫🇷', code: 'FR', name: 'France', ok: true },
-  { flag: '🇯🇵', code: 'JP', name: 'Japan', ok: true },
-  { flag: '🇧🇷', code: 'BR', name: 'Brazil', ok: true },
-  { flag: '🇦🇪', code: 'AE', name: 'United Arab Emirates', ok: true },
-  { flag: '🇷🇺', code: 'RU', name: 'Russia', ok: false },
-  { flag: '🇨🇳', code: 'CN', name: 'China', ok: false },
-  { flag: '🇸🇾', code: 'SY', name: 'Syria', ok: false },
+  { code: 'US', name: 'United States', ok: true },
+  { code: 'GB', name: 'United Kingdom', ok: true },
+  { code: 'DE', name: 'Germany', ok: true },
+  { code: 'FR', name: 'France', ok: true },
+  { code: 'JP', name: 'Japan', ok: true },
+  { code: 'BR', name: 'Brazil', ok: true },
+  { code: 'AE', name: 'United Arab Emirates', ok: true },
+  { code: 'RU', name: 'Russia', ok: false },
+  { code: 'CN', name: 'China', ok: false },
+  { code: 'SY', name: 'Syria', ok: false },
 ]
 
 const REGIONS = [
@@ -926,7 +926,12 @@ export default function Page() {
               </div>
               {filteredCountries.map((c) => (
                 <div className="country-row" key={c.code}>
-                  <span className="c-flag" aria-hidden="true">{c.flag}</span>
+                  <img
+                    src={`https://flagcdn.com/h20/${c.code.toLowerCase()}.png`}
+                    alt={`${c.name} flag`}
+                    className="c-flag"
+                    loading="lazy"
+                  />
                   <span className="c-code tabular">{c.code}</span>
                   <span className="c-name">{c.name}</span>
                   <span className={`c-chip badge ${c.ok ? 'badge-success' : 'badge-neutral'}`}>
