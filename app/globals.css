@@ -1698,14 +1698,11 @@ ol {
     color: var(--text-2);
   }
 
-  /* ---- 2. Buy box ---- */
+  /* ---- 2. Buy box — hide duplicate buttons (only sticky bar button shows) ---- */
   .buybox {
     padding: 16px;
   }
   .buybox-actions {
-    grid-template-columns: 1fr;
-  }
-  .buybox-actions .btn-icon {
     display: none;
   }
 
