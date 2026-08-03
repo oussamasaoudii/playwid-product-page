@@ -1246,12 +1246,14 @@ ol {
   border-radius: var(--r-pill);
 }
 .related-card {
-  flex: 0 0 176px;
+  flex: 0 0 200px;
   scroll-snap-align: start;
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
-  overflow: hidden;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
   transition: border-color 0.16s ease, transform 0.16s ease;
 }
 .related-card:hover {
@@ -1262,6 +1264,7 @@ ol {
   aspect-ratio: 3 / 4;
   overflow: hidden;
   background: var(--surface-3);
+  flex: 0 0 auto;
 }
 .related-card .thumb img {
   inline-size: 100%;
@@ -1270,6 +1273,10 @@ ol {
 }
 .related-card .info {
   padding: 12px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
 }
 .related-card .r-name {
   font-weight: 700;
