@@ -253,19 +253,21 @@ export default function Page() {
   const [sort, setSort] = useState('price-asc')
   const [showCountries, setShowCountries] = useState(false)
   const [notesOpen, setNotesOpen] = useState(false)
-  const [lightbox, setLightbox] = useState<number | null>(null)
+  const [lightbox, setLightbox] = useState<number | string | null>(null)
+  const [videoIframe, setVideoIframe] = useState(false)
   const [query, setQuery] = useState('')
 
   useEffect(() => {
     if (!showCountries && lightbox === null) return
-    const onKey = (e: KeyboardEvent) => {
+    const handler = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setShowCountries(false)
         setLightbox(null)
+        setVideoIframe(false)
       }
     }
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
+    window.addEventListener('keydown', handler)
+    return () => window.removeEventListener('keydown', handler)
   }, [showCountries, lightbox])
 
   const filteredCountries = COUNTRIES.filter(
@@ -323,6 +325,13 @@ export default function Page() {
                   <I.Bolt size={13} /> Instant delivery
                 </span>
                 <img src="/placeholder.svg?height=520&width=390" alt={`${PRODUCT.title} cover art`} />
+                <button
+                  className="cover-play"
+                  onClick={() => setLightbox('video')}
+                  aria-label="Watch official trailer"
+                >
+                  <I.Play size={24} />
+                </button>
               </div>
               <div className="hero-body">
                 <div className="hero-tags">
@@ -684,13 +693,26 @@ export default function Page() {
 
             {/* SCREENSHOTS */}
             <section className="section sec-shots" aria-labelledby="shots-title">
-              <div className="section-head"><h2 id="shots-title" className="h2">Screenshots</h2></div>
+              <div className="section-head"><h2 id="shots-title" className="h2">Media</h2></div>
               <div className="shots">
+                {/* TRAILER CARD */}
+                <button
+                  className="shot trailer"
+                  onClick={() => setLightbox('video')}
+                  aria-label="Open official trailer in lightbox"
+                >
+                  <img src="https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg" alt="Official trailer thumbnail" />
+                  <span className="trailer-scrim" aria-hidden="true" />
+                  <span className="trailer-play" aria-hidden="true"><I.Play size={32} /></span>
+                  <span className="trailer-badge" aria-hidden="true">Official Trailer</span>
+                </button>
+                
+                {/* SCREENSHOTS */}
                 {Array.from({ length: SCREENSHOTS }).map((_, i) => (
                   <button
                     key={i}
                     className={`shot${i === 0 ? ' wide' : ''}`}
-                    onClick={() => setLightbox(i)}
+                    onClick={() => setLightbox(`image-${i}`)}
                     aria-label={`Open screenshot ${i + 1} in lightbox`}
                   >
                     <img src={`/placeholder.svg?height=360&width=640`} alt={`Gameplay screenshot ${i + 1}`} />
@@ -898,17 +920,62 @@ export default function Page() {
 
       {/* SCREENSHOTS LIGHTBOX */}
       {lightbox !== null && (
-        <div className="overlay" onClick={() => setLightbox(null)}>
-          <figure className="lightbox-fig" role="dialog" aria-modal="true" aria-label={`Screenshot ${lightbox + 1} of ${SCREENSHOTS}`} onClick={(e) => e.stopPropagation()}>
+        <div className="overlay" onClick={() => { setLightbox(null); setVideoIframe(false); }}>
+          <figure className="lightbox-fig" role="dialog" aria-modal="true" aria-label={lightbox === 'video' ? 'Official trailer' : `Screenshot ${lightbox.toString().split('-')[1]}`} onClick={(e) => e.stopPropagation()}>
             <div className="lightbox-img">
-              <img src={`/placeholder.svg?height=608&width=1080`} alt={`Gameplay screenshot ${lightbox + 1}`} />
+              {lightbox === 'video' ? (
+                videoIframe ? (
+                  <iframe
+                    width="100%"
+                    height="100%"
+                    src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1"
+                    title="Official trailer"
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    style={{ position: 'absolute', inset: 0, aspectRatio: '16/9' }}
+                  />
+                ) : (
+                  <img 
+                    src="https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg"
+                    alt="Official trailer thumbnail"
+                    onLoad={() => setVideoIframe(true)}
+                  />
+                )
+              ) : (
+                <img src={`/placeholder.svg?height=608&width=1080`} alt={`Gameplay screenshot ${lightbox.toString().split('-')[1]}`} />
+              )}
             </div>
             <figcaption className="lightbox-bar">
-              <span><I.Play size={14} /> Screenshot {lightbox + 1} / {SCREENSHOTS}</span>
+              <span>
+                <I.Play size={14} /> {lightbox === 'video' ? 'Official Trailer' : `Screenshot ${parseInt(lightbox.toString().split('-')[1]!) + 1} / ${SCREENSHOTS}`}
+              </span>
               <span className="lb-btns">
-                <button className="btn btn-secondary btn-sm" onClick={() => setLightbox((v) => (v! - 1 + SCREENSHOTS) % SCREENSHOTS)}>Previous</button>
-                <button className="btn btn-secondary btn-sm" onClick={() => setLightbox((v) => (v! + 1) % SCREENSHOTS)}>Next</button>
-                <button className="btn-icon" aria-label="Close lightbox" onClick={() => setLightbox(null)}><I.Close /></button>
+                {lightbox !== 'video' && (
+                  <>
+                    <button 
+                      className="btn btn-secondary btn-sm" 
+                      onClick={() => {
+                        const currentIdx = parseInt(lightbox.toString().split('-')[1]!);
+                        const newIdx = (currentIdx - 1 + SCREENSHOTS) % SCREENSHOTS;
+                        setLightbox(`image-${newIdx}`);
+                      }}
+                    >
+                      Previous
+                    </button>
+                    <button 
+                      className="btn btn-secondary btn-sm" 
+                      onClick={() => {
+                        const currentIdx = parseInt(lightbox.toString().split('-')[1]!);
+                        const newIdx = (currentIdx + 1) % SCREENSHOTS;
+                        setLightbox(`image-${newIdx}`);
+                      }}
+                    >
+                      Next
+                    </button>
+                  </>
+                )}
+                <button className="btn-icon" aria-label="Close lightbox" onClick={() => { setLightbox(null); setVideoIframe(false); }}><I.Close /></button>
               </span>
             </figcaption>
           </figure>

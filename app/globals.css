@@ -541,6 +541,26 @@ ol {
   inset-block-start: 12px;
   inset-inline-start: 12px;
 }
+.cover .cover-play {
+  position: absolute;
+  inset-block-end: 12px;
+  inset-inline-end: 12px;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  transition: all 0.2s ease;
+}
+.cover .cover-play:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: scale(1.1);
+}
 .hero-body {
   display: flex;
   flex-direction: column;
@@ -1059,10 +1079,56 @@ ol {
   object-fit: cover;
   transition: transform 0.3s ease;
 }
-.shot:hover img {
+  .shot:hover img {
   transform: scale(1.06);
+  }
+  .shot.trailer {
+  grid-column: span 2;
+  position: relative;
 }
-.shot.wide {
+  .trailer-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+  .trailer-play {
+  position: absolute;
+  inset: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  color: white;
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+  .shot.trailer:hover .trailer-play {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.6);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+  .trailer-badge {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding-block: 4px;
+  padding-inline: 8px;
+  border-radius: var(--r-sm);
+  pointer-events: none;
+}
+  .shot.wide {
   grid-column: span 2;
 }
 
@@ -1433,11 +1499,16 @@ ol {
   overflow: hidden;
   border: 1px solid var(--border-strong);
   background: var(--surface-2);
+  position: relative;
 }
 .lightbox-img img {
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
+}
+.lightbox-img iframe {
+  inline-size: 100%;
+  block-size: 100%;
 }
 .lightbox-bar {
   display: flex;
@@ -2040,8 +2111,9 @@ ol {
     flex: 0 0 42vw;
     scroll-snap-align: start;
   }
-  .shot.wide {
-    grid-column: auto;
+  .shot.wide,
+  .shot.trailer {
+    flex: 0 0 56vw;
   }
 
   /* ---- 9. Related rail ~2.2 cards visible ---- */
