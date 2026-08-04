@@ -2243,7 +2243,8 @@ ol {
     gap: 10px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    margin-inline: -2px;
+    margin-inline: -16px;
+    padding-inline: 16px;
     padding-block-end: 6px;
     scrollbar-width: none;
   }
@@ -2251,12 +2252,13 @@ ol {
     display: none;
   }
   .shot {
-    flex: 0 0 44vw;
+    flex: 0 0 calc((100vw - 32px - 30px) / 2.5);
     scroll-snap-align: start;
   }
   .shot.trailer {
-    flex: 0 0 90vw;
+    flex: 0 0 calc(100vw - 90px);
     aspect-ratio: 16 / 9;
+    scroll-snap-align: start;
   }
 
   /* ---- 9. Related rail ~2.2 cards visible ---- */
