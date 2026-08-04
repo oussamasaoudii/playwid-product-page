@@ -2251,12 +2251,15 @@ ol {
     display: none;
   }
   .shot {
-    flex: 0 0 44vw;
+    flex: 0 0 35vw;
     scroll-snap-align: start;
   }
   .shot.trailer {
-    flex: 0 0 90vw;
+    flex: 0 0 100vw;
     aspect-ratio: 16 / 9;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    scroll-snap-align: start;
   }
 
   /* ---- 9. Related rail ~2.2 cards visible ---- */
